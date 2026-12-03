@@ -318,3 +318,38 @@ main { display: block; min-height: 60vh; padding-bottom: var(--s-8); }
 .hero .crumbs { margin-bottom: var(--s-6); }
 .wrap > .steps { margin-top: var(--s-7); }
 .section-head + .grid, .section-head + .faq { margin-top: 0; }
+
+/* App portfolio */
+.app-section { padding-block: var(--s-6) var(--s-8); }
+.app-directory, .app-gallery { list-style: none; padding: 0; margin: 0; }
+.app-directory { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.app-card { display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+.app-card p { flex: 1; }
+.app-card .app-mark { margin-block-end: var(--s-4); }
+.app-mark {
+  --app-color: var(--signal-2);
+  display: inline-grid; place-items: center; flex: none;
+  inline-size: 58px; block-size: 58px; border-radius: var(--r-lg);
+  border: 1px solid color-mix(in srgb, var(--app-color) 45%, var(--line));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--app-color) 23%, var(--panel)), var(--panel));
+  color: var(--app-color); font-weight: 750; line-height: 1;
+}
+.app-mark[data-app="lasttable-business"], .app-mark[data-app="lasttable"] { --app-color: #ffc096; }
+.app-mark[data-app="kafo-ai"], .app-mark[data-app="ai-wealth"] { --app-color: #bfb4ff; }
+.app-mark[data-app="circul"], .app-mark[data-app="i-sobhanalah"] { --app-color: #a7e6a8; }
+.app-mark[data-app="omnirisk"] { --app-color: #9dc8ff; }
+.app-title { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-4); margin-block: var(--s-4); }
+.app-title h1, .app-title .meta { margin: 0; }
+.app-title .meta { color: var(--signal); }
+.app-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; }
+.app-shot { margin: 0 auto; width: 100%; padding: var(--s-2); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.app-shot[data-device="mobile"] { max-width: 248px; }
+.app-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.app-shot-placeholder {
+  display: grid; place-items: center; align-content: center; gap: var(--s-4);
+  min-height: 210px; padding: var(--s-5); text-align: center;
+  border: 1px dashed var(--line-2); border-radius: var(--r-lg);
+  background: radial-gradient(ellipse at center, var(--panel-2), var(--bg-2));
+  color: var(--muted);
+}
+.app-shot-placeholder p { margin: 0; }

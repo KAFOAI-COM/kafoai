@@ -6,6 +6,7 @@ export default {
     return [
       { source: "/", destination: "/en", permanent: false },
       { source: "/company", destination: "/en/company", permanent: true },
+      { source: "/apps", destination: "/en/apps", permanent: true },
     ];
   },
 };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow } from "@/components/SiteChrome";
+import { APP_PORTAL } from "@/lib/apps";
 import { PRODUCTS, UI, href, isLang } from "@/lib/i18n";
 import { getInsights } from "@/lib/insights";
 import { getShots } from "@/lib/shots";
@@ -56,6 +57,9 @@ export default async function Home({ params }: P) {
             <div className="btn-row">
               <Link href={href(lang, "/products")} className="btn">
                 {UI.ctaPortfolio[lang]} <Arrow />
+              </Link>
+              <Link href={href(lang, "/apps")} className="btn ghost">
+                {APP_PORTAL.title[lang]} <Arrow />
               </Link>
               <Link href={href(lang, "/partner")} className="btn ghost">
                 {UI.ctaPilot[lang]}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LangSwitch } from "./LangSwitch";
 import { MobileNav } from "./MobileNav";
+import { APP_PORTAL } from "@/lib/apps";
 import { PRODUCTS, UI, href, type Lang } from "@/lib/i18n";
 import { COMPANY_ATTRIBUTION } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export function Header({ lang }: { lang: Lang }) {
         <MobileNav label={lang === "ar" ? "القائمة" : "Menu"}>
           <nav aria-label="Primary" className="nav-links">
             <Link href={href(lang, "/products")}>{l("products")}</Link>
+            <Link href={href(lang, "/apps")}>{APP_PORTAL.nav[lang]}</Link>
             <Link href={href(lang, "/for-banks")}>{l("forBanks")}</Link>
             <Link href="/en/insights">{l("insights")}</Link>
             <Link href="/en/research">{l("research")}</Link>
@@ -73,6 +75,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <h2>{ar ? "الشركة" : "Company"}</h2>
             <ul>
               <li><Link href={href(lang, "/company")}>{ar ? "عن الشركة" : "About the company"}</Link></li>
+              <li><Link href={href(lang, "/apps")}>{APP_PORTAL.nav[lang]}</Link></li>
               <li><Link href={href(lang, "/for-banks")}>{UI.nav.forBanks[lang]}</Link></li>
               <li><Link href={href(lang, "/investors")}>{UI.nav.investors[lang]}</Link></li>
               <li><Link href={href(lang, "/partner")}>{UI.nav.partner[lang]}</Link></li>

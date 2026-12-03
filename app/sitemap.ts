@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { APPS } from "@/lib/apps";
 import { PRODUCTS } from "@/lib/i18n";
 import { getInsights } from "@/lib/insights";
 import { getPapers } from "@/lib/research";
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...both("/for-banks", 0.8, "monthly"),
     ...both("/partner", 0.8, "monthly"),
     ...both("/company", 0.3, "monthly"),
+    ...both("/apps", 0.8, "monthly"),
+    ...APPS.flatMap(({ slug }) => both(`/apps/${slug}`, 0.6, "monthly")),
     ...both("/investors", 0.8, "monthly"),
     ...both("/privacy", 0.3, "monthly"),
     ...both("/terms", 0.3, "monthly"),
