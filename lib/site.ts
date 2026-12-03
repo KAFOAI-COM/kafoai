@@ -2,6 +2,8 @@ import type { Lang } from "./i18n";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kafoai.com").replace(/\/$/, "");
 
+export const COMPANY_ATTRIBUTION = "KAFO AI is operated by Raya Software Limited.";
+
 export const SITE = {
   name: "Kafo AI",
   title: "Kafo AI: Intelligent Financial Infrastructure | AI & Fintech",

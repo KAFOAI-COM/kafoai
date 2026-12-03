@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PRODUCTS.flatMap((p) => both(`/products/${p.slug}`, 0.8, "monthly")),
     ...both("/for-banks", 0.8, "monthly"),
     ...both("/partner", 0.8, "monthly"),
+    ...both("/company", 0.3, "monthly"),
     ...both("/investors", 0.8, "monthly"),
     ...both("/privacy", 0.3, "monthly"),
     ...both("/terms", 0.3, "monthly"),

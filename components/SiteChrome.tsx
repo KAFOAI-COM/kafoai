@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LangSwitch } from "./LangSwitch";
 import { MobileNav } from "./MobileNav";
 import { PRODUCTS, UI, href, type Lang } from "@/lib/i18n";
+import { COMPANY_ATTRIBUTION } from "@/lib/site";
 
 /** Directional arrow that mirrors in RTL (CSS). */
 export function Arrow() {
@@ -71,6 +72,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <nav aria-label={ar ? "الشركة" : "Company"}>
             <h2>{ar ? "الشركة" : "Company"}</h2>
             <ul>
+              <li><Link href={href(lang, "/company")}>{ar ? "عن الشركة" : "About the company"}</Link></li>
               <li><Link href={href(lang, "/for-banks")}>{UI.nav.forBanks[lang]}</Link></li>
               <li><Link href={href(lang, "/investors")}>{UI.nav.investors[lang]}</Link></li>
               <li><Link href={href(lang, "/partner")}>{UI.nav.partner[lang]}</Link></li>
@@ -96,6 +98,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </nav>
         </div>
         <div className="footer-base">
+          <span lang="en" dir="ltr">{COMPANY_ATTRIBUTION}</span>
           <span>
             © {new Date().getFullYear()} {UI.brand[lang]} · {UI.footer[lang]}
           </span>
