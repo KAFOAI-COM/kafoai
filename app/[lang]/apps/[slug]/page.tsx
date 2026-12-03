@@ -27,9 +27,18 @@ export default async function AppPage({ params }: Props) {
   const app = APPS.find((item) => item.slug === slug);
   if (!isLang(lang) || !app) notFound();
   const ar = lang === "ar";
-  const shots = app.shots ? getShots(app.shots.product, lang).filter((shot) =>
-    (!app.shots?.device || shot.device === app.shots.device) && shot.width && shot.height
-  ) : [];
+  const shots = app.iosShots?.map(({ file, alt }) => ({
+    src: `/apps/lasttable-ios/${file}.webp`,
+    alt: alt[lang],
+    width: 600,
+    height: 1304,
+    device: "mobile",
+  })) ?? (app.shots ? getShots(app.shots.product, lang).filter((shot) => shot.width && shot.height) : []);
+  const previewNote = app.iosShots
+    ? (ar ? "صور آيفون من صفحة التطبيق في App Store." : "iPhone screenshots from the App Store listing.")
+    : app.shots?.demo
+      ? (ar ? "صور توضيحية من النسخة التجريبية، وليست صوراً من متجر التطبيقات." : "Illustrative product demo screens, not App Store screenshots.")
+      : (ar ? "صور من موقع المنتج، وليست صوراً من متجر التطبيقات." : "Images from the product website, not App Store screenshots.");
   return (
     <>
       <header className="hero sub">
@@ -49,9 +58,7 @@ export default async function AppPage({ params }: Props) {
       <section className="wrap app-section" aria-labelledby="app-preview">
         <div className="section-head">
           <h2 id="app-preview">{ar ? "معاينة المنتج" : "Product preview"}</h2>
-          {shots.length > 0 && <p>{app.shots?.demo
-            ? (ar ? "صور توضيحية من النسخة التجريبية، وليست صوراً من متجر التطبيقات." : "Illustrative product demo screens, not App Store screenshots.")
-            : (ar ? "صور من موقع المنتج، وليست صوراً من متجر التطبيقات." : "Images from the product website, not App Store screenshots.")}</p>}
+          {shots.length > 0 && <p>{previewNote}</p>}
         </div>
         {shots.length ? (
           <ul className="grid app-gallery">

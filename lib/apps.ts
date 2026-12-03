@@ -7,7 +7,8 @@ type PortalApp = {
   mark: string;
   category: Localized;
   summary: Localized;
-  shots?: { product: string; device?: "mobile" | "desktop"; demo?: boolean };
+  shots?: { product: string; demo?: boolean };
+  iosShots?: readonly { file: string; alt: Localized }[];
   store?: string;
 };
 
@@ -21,14 +22,18 @@ export const APPS: readonly PortalApp[] = [
     slug: "lasttable-business", name: { en: "LastTable Business", ar: "لاست تيبل للأعمال" }, mark: "LB",
     category: { en: "Restaurant operations", ar: "إدارة المطاعم" },
     summary: { en: "A restaurant workspace for reservations, table availability and managing offers.", ar: "مساحة عمل للمطاعم لإدارة الحجوزات والطاولات المتاحة والعروض." },
-    shots: { product: "lasttable", device: "desktop", demo: true },
   },
   {
     slug: "lasttable", name: { en: "LastTable - Last Minute Deal", ar: "لاست تيبل – عروض اللحظة الأخيرة" }, mark: "LT",
     category: { en: "Dining", ar: "المطاعم" },
     summary: { en: "Find restaurant tables, browse last-minute offers and book a time to dine.", ar: "اعثر على طاولات المطاعم وتصفّح عروض اللحظة الأخيرة واحجز موعدك." },
-    shots: { product: "lasttable", device: "mobile", demo: true },
     store: "https://apps.apple.com/ie/app/lasttable-last-minute-deal/id6823070818",
+    // Public iPhone screenshots from the App Store listing above. Not the web demo.
+    iosShots: [
+      { file: "free-now", alt: { en: "LastTable iPhone app showing restaurant tables available now.", ar: "تطبيق لاست تيبل على آيفون يعرض الطاولات المتاحة الآن." } },
+      { file: "flash-tables", alt: { en: "LastTable iPhone app showing time-limited restaurant offers.", ar: "تطبيق لاست تيبل على آيفون يعرض عروض المطاعم محدودة الوقت." } },
+      { file: "live-map", alt: { en: "LastTable iPhone app showing restaurant availability on a map.", ar: "تطبيق لاست تيبل على آيفون يعرض الطاولات المتاحة على الخريطة." } },
+    ],
   },
   {
     slug: "kafo-ai", name: { en: "KAFO AI", ar: "كافو AI" }, mark: "K",
